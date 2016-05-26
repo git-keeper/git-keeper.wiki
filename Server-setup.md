@@ -24,6 +24,7 @@ installation and a working SSH server.
 * Install `git-keeper-server` using `pip3`
 * Configure `sudo` so that `keeper` can run `useradd`, `usermod`, `chpasswd`,
 `groupadd`, `chown`, and `chmod` without a password.
+* Create systemd service
 
 
 ### Requirements
@@ -125,3 +126,47 @@ keeper ALL = (root) NOPASSWD: /usr/sbin/groupadd
 keeper ALL = (root) NOPASSWD: /bin/chown
 keeper ALL = (root) NOPASSWD: /bin/chmod
 ```
+
+### Using a `systemd` service
+
+It is highly recommended that you run `gkeepd` as a `systemd` service so that it automatically starts on boot.
+
+#### Creating the Service
+
+As `keeper`, create the file `~/.config/systemd/user/gkeepd.service` with the following contents:
+
+```
+[Unit]
+Description=git-keeper server
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/gkeepd
+
+[Install]
+WantedBy=default.target
+```
+
+This assumes that `gkeepd` was installed at `/usr/local/bin/gkeepd`. Type `which gkeepd` to see where the executable is on your system and adjust the path if necessary.
+
+#### Enabling and Starting the Service
+
+Enable:
+
+```
+systemctl --user enable gkeepd.service
+```
+
+Start:
+
+```
+systemctl --user start gkeepd.service
+```
+
+Check that it is running:
+
+```
+systemctl --user status gkeepd.service
+```
+
+You can also look at `~keeper/gkeepd.log` to check on the status of the daemon.
