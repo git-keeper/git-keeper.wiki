@@ -2,5 +2,6 @@ This wiki tracks evolving documentation during development. For user documentati
 
 * [[Server filesystem structure]]
 * [[Server setup]]
+* [[gkeep commands]]
 * [[Log events]]
 * [[CSV file formats]]
