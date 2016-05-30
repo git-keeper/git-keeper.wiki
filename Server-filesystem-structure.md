@@ -21,10 +21,9 @@
     │       │   ├── faculty.csv
     │       │   ├── students.csv
     │       │   └── trash
-    │       └── faculty.log
+    │       ├── faculty.log
+    │       └── gkeepd.log
     ├── keeper
-    │   ├── event_logs
-    │   │   └── faculty.log
     │   ├── gkeepd.log
     │   ├── server.cfg
     │   └── snapshot.json
