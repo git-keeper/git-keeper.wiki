@@ -14,7 +14,6 @@ Event types are used to determine what event handler should handle the event.
 
 ## Student log events
 
-* `CLONE <student assignment repo path>` - Student clones an assignment repository. Does not need to be handled.
 * `SUBMISSION <student assignment repo path>` - Student pushes to an assignment repository. Triggers test running.
 
 ## Faculty log events
@@ -26,4 +25,5 @@ Event types are used to determine what event handler should handle the event.
         * `tests`
 * `PUBLISH <assignment directory>` - Faculty requests that the assignment be published.
 * `DELETE <assignment directory>` - Faculty requests that the assignment be deleted.
-* `CLASS` <class directory>` - Faculty adds or modifies a class roster.
+* `CLASS_ADD` <class directory>` - Faculty adds a class roster.
+* `CLASS_MODIFY` <class directory>` - Faculty modifies a class roster.
