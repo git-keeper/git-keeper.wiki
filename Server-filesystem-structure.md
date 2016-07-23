@@ -6,7 +6,7 @@
     │   │   └── example_class
     │   │       └── hw02.git
     │   ├── faculty.log
-    │   ├── git-keeper
+    │   ├── classes
     │   │   └── example_class
     │   │       ├── assignments
     │   │       │   ├── hw01
@@ -22,7 +22,9 @@
     │   │       ├── faculty.csv
     │   │       ├── students.csv
     │   │       └── trash
-    │   └── gkeepd.log
+    │   ├── gkeepd.log
+    │   └── uploads
+    │       └── example_class
     ├── keeper
     │   ├── event_logs
     │   │   └── faculty.log
