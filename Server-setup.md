@@ -127,6 +127,8 @@ keeper ALL = (root) NOPASSWD: /bin/chown
 keeper ALL = (root) NOPASSWD: /bin/chmod
 keeper ALL = (root) NOPASSWD: /bin/mkdir
 keeper ALL = (root) NOPASSWD: /bin/mv
+keeper ALL = (root) NOPASSWD: /bin/cp
+keeper ALL = (root) NOPASSWD: /bin/rm
 ```
 
 ### Using a `systemd` service
