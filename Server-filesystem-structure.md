@@ -29,6 +29,7 @@
     │   ├── event_logs
     │   │   └── faculty.log
     │   ├── gkeepd.log
+    │   ├── repository_hashes.json
     │   ├── server.cfg
     │   └── snapshot.json
     └── student
