@@ -20,17 +20,17 @@ installation and a working SSH server.
 * Edit `/etc/ssh/sshd_config`
     * Remove ecdsa and ed25519 host keys. They do not work with paramiko <= 1.16
     * Disallow the user `keeper` to log in via SSH: `DenyUsers keeper`
-* Install `sudo`, `python3`, `python3-pip`, and `libpam-systemd`
+* Install `sudo`, `python3`, and `python3-pip`
 * Install `git-keeper-server` using `pip3`
-* Configure `sudo` so that `keeper` can run `useradd`, `usermod`, `chpasswd`,
-`groupadd`, `chown`, and `chmod` without a password.
-* Create systemd service
+* Configure `sudo` so that `keeper` can run any command without a password
+* Create a user systemd service to automatically start gkeepd
 
 
 ### Requirements
 
 git-keeper requires a server running a Linux operating system which is
-dedicated to running git-keeper.
+dedicated to running git-keeper. The server must allow incoming SSH traffic 
+and it must have access to an SMTP server. 
 
 A minimal Debian installation provides a stripped down and stable system which
 is well suited to running git-keeper. Tests are run within Docker containers,
@@ -44,9 +44,9 @@ be a little different.
 
 ### Create the Keeper User
 
-The `keeper` user is the user that will run the git-keeper server process. This
-user will have elevated privileges.
- 
+The `keeper` user is the user that will run the git-keeper server process. **This
+user will have root privileges.**
+
 Create the user. Be sure to choose a strong password:
  
 ```
@@ -62,16 +62,10 @@ groups keeper
 
 ### Configure SSH
 
-Edit the file `/etc/ssh/sshd_config`. You can edit it with the editor `nano`
-like so:
-
-```
-nano /etc/ssh/sshd_config
-```
-
-git-keeper clients use paramiko for communication over SSH, and paramiko only
-works with RSA and DSA host keys. So you will need to comment the others
-out. Edit the HostKeys section so that it looks like this:
+Edit `/etc/ssh/sshd_config`. git-keeper clients use paramiko for 
+communication over SSH, and paramiko only works with RSA and DSA 
+host keys. So you will need to comment the others out. Edit the 
+HostKeys section so that it looks like this:
 
 ```
 HostKey /etc/ssh/ssh_host_rsa_key
@@ -110,25 +104,16 @@ pip3 install git-keeper-server
 ### Configure `sudo`
 
 The `keeper` user needs to be able to run a number of commands as root. Create
-a `sudo` configuration for `keeper` by running this command:
+a `sudo` configuration for `keeper`:
 
 ```
 visudo -f /etc/sudoers.d/keeper
 ```
 
-Add the following lines to the configuration:
+Add the following line to the configuration:
 
 ```
-keeper ALL = (root) NOPASSWD: /usr/sbin/useradd
-keeper ALL = (root) NOPASSWD: /usr/sbin/usermod
-keeper ALL = (root) NOPASSWD: /usr/sbin/chpasswd
-keeper ALL = (root) NOPASSWD: /usr/sbin/groupadd
-keeper ALL = (root) NOPASSWD: /bin/chown
-keeper ALL = (root) NOPASSWD: /bin/chmod
-keeper ALL = (root) NOPASSWD: /bin/mkdir
-keeper ALL = (root) NOPASSWD: /bin/mv
-keeper ALL = (root) NOPASSWD: /bin/cp
-keeper ALL = (root) NOPASSWD: /bin/rm
+keeper ALL = (root) NOPASSWD: ALL
 ```
 
 ### Using a `systemd` service
