@@ -13,12 +13,12 @@
     │   │       │   │   ├── base_code.git
     │   │       │   │   ├── email.txt
     │   │       │   │   ├── reports.git
-    │   │       │   │   └── tests.git
+    │   │       │   │   └── tests
     │   │       │   └── hw02
     │   │       │       ├── base_code.git
     │   │       │       ├── email.txt
     │   │       │       ├── reports.git
-    │   │       │       └── tests.git
+    │   │       │       └── tests
     │   │       ├── faculty.csv
     │   │       ├── students.csv
     │   │       └── trash
