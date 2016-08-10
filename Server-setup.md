@@ -23,6 +23,8 @@ installation and a working SSH server.
 * Install `sudo`, `python3`, and `python3-pip`
 * Install `git-keeper-server` using `pip3`
 * Configure `sudo` so that `keeper` can run any command without a password
+* Create `server.cfg`
+* Create `faculty.csv`
 * Create a user systemd service to automatically start gkeepd
 
 
@@ -115,6 +117,68 @@ Add the following line to the configuration:
 ```
 keeper ALL = (root) NOPASSWD: ALL
 ```
+
+### Create `server.cfg`
+
+There must be a file named `server.cfg` in the `keeper` user's home
+directory. This is the configuration file for the server.
+
+`server.cfg` has three sections: `[server]`, `[email]`, and `[gkeepd]`.
+
+#### `[server]`
+
+The `[server]` section has a single required parameter `hostname`, which is the hostname of the server.
+
+#### `[email]`
+
+The `[email]` section is also required. The following parameters are required:
+
+```
+from_name: <name that the emails will be from>
+from_address: <email address that the emails come from>
+smtp_server: <hostname of the SMTP server>
+smtp_port: <SMTP server port>
+```
+
+The following parameters are optional:
+
+```
+use_tls: <true or false, defaults to true>
+email_username: <username for the SMTP server>
+email_password: <password for the SMTP server>
+```
+
+#### `[gkeepd]`
+
+The `[gkeepd]` section is optional. Below are the allowed parameters and their defaults:
+
+```
+test_thread_count: 4
+keeper_user: keeper
+keeper_group: keeper
+faculty_group: faculty
+student_group: student
+```
+
+### Create `faculty.csv`
+
+There also must be a file named `faculty.csv` in the `keeper` user's home
+directory. This file specifies all the faculty members that will be using
+the server.
+
+Each line of the file must be in the following format:
+
+```
+<last name>,<first name>,<email address>
+```
+
+Each time `gkeepd` is started it reads `faculty.csv`. If any faculty have been
+added that do not already exist on the server, `gkeepd` will create a new
+account on the server for each new faculty member, and send each faculty member
+an email with login details.
+
+Each faculty member's username on the server will be the username portion of
+their email address.
 
 ### Using a `systemd` service
 
