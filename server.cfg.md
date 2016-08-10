@@ -1,16 +1,12 @@
-`server.cfg` has two sections: `[server]` and `[email]`.
+`server.cfg` has three sections: `[server]`, `[email]`, and `[gkeepd]`.
 
-The `[server]` section is optional. Below are the allowed parameters and their defaults:
+### `[server]`
 
-```
-test_thread_count: 4
-keeper_user: keeper
-keeper_group: keeper
-faculty_group: faculty
-student_group: student
-```
+The `[server]` section has a single required parameter `hostname`, which is the hostname of the server.
 
-The `[email]` section is required. The following parameters are required:
+### `[email]`
+
+The `[email]` section is also required. The following parameters are required:
 
 ```
 from_name: <name that the emails will be from>
@@ -26,3 +22,16 @@ use_tls: <true or false, defaults to true>
 email_username: <username for the SMTP server>
 email_password: <password for the SMTP server>
 ```
+
+### `[gkeepd]`
+
+The `[gkeepd]` section is optional. Below are the allowed parameters and their defaults:
+
+```
+test_thread_count: 4
+keeper_user: keeper
+keeper_group: keeper
+faculty_group: faculty
+student_group: student
+```
+
