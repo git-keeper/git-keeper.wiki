@@ -62,18 +62,6 @@ groups keeper
 
 ### Configure SSH
 
-Edit `/etc/ssh/sshd_config`. git-keeper clients use paramiko for 
-communication over SSH, and paramiko only works with RSA and DSA 
-host keys. So you will need to comment the others out. Edit the 
-HostKeys section so that it looks like this:
-
-```
-HostKey /etc/ssh/ssh_host_rsa_key
-HostKey /etc/ssh/ssh_host_dsa_key
-#HostKey /etc/ssh/ssh_host_ecdsa_key
-#HostKey /etc/ssh/ssh_host_ed25519_key
-```
-
 The `keeper` user has elevated privileges, so nobody should be able to SSH to
 the server as that user. Add this line to the file to prevent this:
  
