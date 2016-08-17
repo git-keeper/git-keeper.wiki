@@ -20,7 +20,7 @@ installation and a working SSH server.
 * Edit `/etc/ssh/sshd_config`
     * Remove ecdsa and ed25519 host keys. They do not work with paramiko <= 1.16
     * Disallow the user `keeper` to log in via SSH: `DenyUsers keeper`
-* Install `sudo`, `python3`, and `python3-pip`
+* Install `sudo`, `python3`, `python3-pip`, and `git`
 * Install `git-keeper-server` using `pip3`
 * Configure `sudo` so that `keeper` can run any command without a password
 * Create `server.cfg`
@@ -94,7 +94,7 @@ systemctl restart ssh.service
 Install the following Debian packages:
 
 ```
-apt-get install python3 python3-pip sudo libpam-systemd
+apt-get install python3 python3-pip sudo git
 ```
 
 Install git-keeper:
