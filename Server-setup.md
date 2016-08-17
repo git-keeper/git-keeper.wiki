@@ -17,9 +17,7 @@ installation and a working SSH server.
 
 * Create the following users:
     * `keeper`. Must be in the `keeper` group.
-* Edit `/etc/ssh/sshd_config`
-    * Remove ecdsa and ed25519 host keys. They do not work with paramiko <= 1.16
-    * Disallow the user `keeper` to log in via SSH: `DenyUsers keeper`
+* Edit `/etc/ssh/sshd_config to disallow the user `keeper` to log in via SSH: `DenyUsers keeper`
 * Install `sudo`, `python3`, `python3-pip`, and `git`
 * Install `git-keeper-server` using `pip3`
 * Configure `sudo` so that `keeper` can run any command without a password
