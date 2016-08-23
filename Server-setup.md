@@ -63,7 +63,7 @@ groups keeper
 ### Configure SSH
 
 The `keeper` user has elevated privileges, so nobody should be able to SSH to
-the server as that user. Add this line to the file to prevent this:
+the server as that user. Add this line to `/etc/ssh/sshd_config` to prevent this:
  
 ```
 DenyUsers keeper
@@ -144,6 +144,31 @@ keeper_user: keeper
 keeper_group: keeper
 faculty_group: faculty
 student_group: student
+```
+
+#### Template
+
+Here is a template `server.cfg`. Required parameters must be defined, optional parameters are commented out with their default values, if they exist.
+
+```
+[server]
+hostname: 
+
+[email]
+from_name: 
+from_address: 
+smtp_server: 
+smtp_port: 
+#use_tls: true
+#email_username: 
+#email_password: 
+
+#[gkeepd]
+#test_thread_count: 4
+#keeper_user: keeper
+#keeper_group: keeper
+#faculty_group: faculty
+#student_group: student
 ```
 
 ### Create `faculty.csv`
