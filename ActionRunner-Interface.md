@@ -32,7 +32,22 @@ These methods add actions to the `ActionRunner`'s internal list of actions. The 
     * `bad_output_pattern`: A regular expression suitable for Python's `re` module. If the pattern matches, treat it the same as if the command exited with a non-zero status
     * `error_is_fatal`: If True and the command returns a non-zero exit code, halt all actions
     * `error_message`: The error message to print if the command returns a non-zero exit code. If the command contains a formatting specifier (`{}` or `{0}`) then the output of the command will be inserted into the message.
+* `diff(filename1, filename2, output=False, different_is_fatal=True, different_message='', same_message='', directory=None)`: Determine if the contents of 2 files are different or the same
+    * `filename1`: Relative path of the first file
+    * `filename2`: Relative path of the second file
+    * `output`: Throws the output away if false, prints it if True, writes it to a file if it is a string
+    * `different_is_fatal`: If True, all actions will halt if the files are different
+    * `different_message`: Message to print if the files' contents are different
+    * `same_message`: Message to print if the files' contents are the same
+* `search(pattern, filename, dir=None)`: Try to match a regular expression against the contents of a file
+    * `pattern`: A regular expression suitable for use with the Python's `re` module
+    * `filename`: The relative path of the file in which to search
+    * `dir`: The path of the directory where the file resides. Uses `working_dir` if not provided.
+    * TODO: optional parameters to define behavior on a match or mismatch
 
 ## Run Method
 
 After calling one or more action methods, call `run()` to actually run all the actions.
+
+* `run(success_message='All tests passed!')`
+    * `success_message`: The message to print if all actions have been run with no errors
