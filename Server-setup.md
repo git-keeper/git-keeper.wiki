@@ -8,9 +8,8 @@ details might be slightly different.
 ## Quick Start
 
 Here is an overview of the steps necessary to get a git-keeper server up and
-running. Follow these if you have done it before and just need a refresher, or
-you are experienced with Linux system administration and do not need specific
-instructions. Skip to the next section for more detailed instructions.
+running. Follow these if you have done it before and just need a
+refresher. Skip to the next section for more detailed instructions.
 
 These instructions assume you have a dedicated server with a Debian
 installation and a working SSH server.
@@ -18,8 +17,9 @@ installation and a working SSH server.
 * Create the following users:
     * `keeper`. Must be in the `keeper` group.
 * Add a line to `/etc/ssh/sshd_config` to disallow the user `keeper` to log in via SSH: `DenyUsers keeper`
-* Install `sudo`, `python3`, `python3-pip`, and `git`
-* Install `git-keeper-server` using `pip3`
+* Install `sudo`, `python3`, and `git`
+* Clone the git-keeper repository and install both `git-keeper-core` and
+`git-keeper-server`
 * Configure `sudo` so that `keeper` can run any command without a password
 * Create `server.cfg`
 * Create `faculty.csv`
@@ -32,10 +32,6 @@ git-keeper requires a server running a Linux operating system which is
 dedicated to running git-keeper. The server must allow incoming SSH traffic 
 and it must have access to an SMTP server. 
 
-A minimal Debian installation provides a stripped down and stable system which
-is well suited to running git-keeper. Tests are run within Docker containers,
-so any dependencies required for testing student code will be handled by Docker.
- 
 The guide assumes you have installed Debian from the minimal network
 installation media and that you have enabled the SSH server.
 
@@ -44,8 +40,8 @@ be a little different.
 
 ### Create the Keeper User
 
-The `keeper` user is the user that will run the git-keeper server process. **This
-user will have root privileges.**
+The `keeper` user is the user that will run the git-keeper server
+process. **This user will have root privileges.**
 
 Create the user. Be sure to choose a strong password:
  
@@ -63,7 +59,8 @@ groups keeper
 ### Configure SSH
 
 The `keeper` user has elevated privileges, so nobody should be able to SSH to
-the server as that user. Add this line to `/etc/ssh/sshd_config` to prevent this:
+the server as that user. Add this line to `/etc/ssh/sshd_config` to prevent
+this:
  
 ```
 DenyUsers keeper
@@ -75,18 +72,12 @@ Now restart the SSH server:
 systemctl restart ssh.service
 ```
 
-### Install Software
+### Install Dependencies
 
-Install the following Debian packages:
-
-```
-apt-get install python3 python3-pip sudo git
-```
-
-Install git-keeper:
+Install the following packages:
 
 ```
-pip3 install git-keeper-server
+apt-get install python3 sudo git
 ```
 
 ### Configure `sudo`
@@ -104,6 +95,28 @@ Add the following line to the configuration:
 keeper ALL = (root) NOPASSWD: ALL
 ```
 
+### Install `git-keeper` Packages
+
+Clone git-keeper (as `keeper` or another user that has sudo permissions):
+
+```
+git clone https://github.com/git-keeper/git-keeper.git
+```
+
+Install `git-keeper-core`:
+
+```
+cd git-keeper/git-keeper-core
+sudo python3 setup.py install
+```
+
+Install `git-keeper-server`:
+
+```
+cd ../git-keeper-server
+sudo python3 setup.py install
+```
+
 ### Create `server.cfg`
 
 There must be a file named `server.cfg` in the `keeper` user's home
@@ -113,7 +126,8 @@ directory. This is the configuration file for the server.
 
 #### `[server]`
 
-The `[server]` section has a single required parameter `hostname`, which is the hostname of the server.
+The `[server]` section has a single required parameter `hostname`, which is the
+hostname of the server. This will be used to build Git URLs.
 
 #### `[email]`
 
@@ -136,10 +150,10 @@ email_password: <password for the SMTP server>
 
 #### `[gkeepd]`
 
-The `[gkeepd]` section is optional. Below are the allowed parameters and their defaults:
+The `[gkeepd]` section is optional. Below are the allowed parameters and their
+defaults:
 
 ```
-test_thread_count: 4
 keeper_user: keeper
 keeper_group: keeper
 faculty_group: faculty
@@ -148,7 +162,8 @@ student_group: student
 
 #### Template
 
-Here is a template `server.cfg`. Required parameters must be defined, optional parameters are commented out with their default values, if they exist.
+Here is a template `server.cfg`. Required parameters must be defined, optional
+parameters are commented out with their default values, if they exist.
 
 ```
 [server]
@@ -164,7 +179,6 @@ smtp_port:
 #email_password: 
 
 #[gkeepd]
-#test_thread_count: 4
 #keeper_user: keeper
 #keeper_group: keeper
 #faculty_group: faculty
@@ -193,11 +207,14 @@ their email address.
 
 ### Using a `systemd` service
 
-It is highly recommended that you run `gkeepd` as a `systemd` service so that it automatically starts on boot.
+You can run `gkeepd` in a `screen` or `tmux` session but it is recommended that
+you run `gkeepd` as a `systemd` service so that it automatically starts on
+boot.
 
 #### Creating the Service
 
-As `keeper`, create the file `~/.config/systemd/user/gkeepd.service` with the following contents:
+As `keeper`, create the file `~/.config/systemd/user/gkeepd.service` with the
+following contents:
 
 ```
 [Unit]
@@ -211,7 +228,9 @@ ExecStart=/usr/local/bin/gkeepd
 WantedBy=default.target
 ```
 
-This assumes that `gkeepd` was installed at `/usr/local/bin/gkeepd`. Type `which gkeepd` to see where the executable is on your system and adjust the path if necessary.
+This assumes that `gkeepd` was installed at `/usr/local/bin/gkeepd`. Type
+`which gkeepd` to see where the executable is on your system and adjust the
+path if necessary.
 
 #### Enabling and Starting the Service
 
@@ -231,6 +250,12 @@ Check that it is running:
 
 ```
 systemctl --user status gkeepd.service
+```
+
+If you modify `faculty.csv` you should restart it:
+
+```
+systemctl --user restart gkeepd.service
 ```
 
 You can also look at `~keeper/gkeepd.log` to check on the status of the daemon.
