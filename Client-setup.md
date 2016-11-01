@@ -1,22 +1,61 @@
 # Client Setup
 
-This guide details how to setup a faculty machine to use the git-keeper client.
+This guide details how to setup a faculty machine to use the git-keeper
+client. The client has been used successfully in OS X and Linux. It may work
+in Windows using Cygwin but that has not been tested.
 
-## Installation
+## Requirements
 
-Install the package with pip:
+The client requires Git and Python3.
+
+### OS X
+
+If you run `git` in a terminal it will prompt you to install the Xcode tools
+(which contain Git) if they are not already installed.
+
+Download and install Python3.
+
+The `cryptography` package is required to use SSH through Python. Once Python3
+is installed, install the `cryptography` package using `pip3`:
 
 ```
-pip3 install git-keeper-client
+pip3 install cryptography
 ```
 
-If you are on Linux you may need to install (FIXME - paramiko dependencies) as well for paramiko.
+### Linux
+
+These dependencies should be straightforward to install on a Linux system
+through your distribution's package manager.
+
+## Installing the Client
+
+Clone the `git-keeper` repository:
+
+```
+git clone https://github.com/git-keeper/git-keeper.git
+```
+
+Install `git-keeper-core`:
+
+```
+cd git-keeper/git-keeper-core
+python3 setup.py install
+```
+
+Install `git-keeper-client`:
+
+```
+cd ../git-keeper-client
+python3 setup.py install
+```
 
 ## Configuration
 
 There must be a configuration file at `~/.config/git-keeper/client.cfg`.
 
-`client.cfg` requires a section called `[server]` which defines the hostname of the server, your faculty username on the server, and optionally the SSH server's port number which defaults to 22.
+`client.cfg` requires a section called `[server]` which defines the hostname of
+the server, your faculty username on the server, and optionally the SSH
+server's port number which defaults to 22.
 
 Here is an example `client.cfg`:
 
@@ -29,6 +68,33 @@ username = myfacultyusername
 ssh_port = 22
 ```
 
+## SSH Key
+
+The client communicates with the server over SSH. You will need to copy your
+SSH public key to the git-keeper server so that you can make SSH connections
+without a password.
+
+If you have never generated a public key, do so now:
+
+```
+ssh-keygen
+```
+
+All the defaults should be fine, you can press enter repeatedly to step through
+the menus.
+
+Now you need to copy your public key to your git-keeper server. If your faculty
+username on the server is `<username>` and the hostname of your server is
+`<hostname>`, run this:
+
+```
+ssh-copy-id <username>@<hostname>
+```
+
+Unfortunately `ssh-copy-id` does not come with OS X. You can install it using
+[Homebrew](http://brew.sh/).
+
 ## Usage
 
-Now you should be able to run `gkeep` commands. Running `gkeep` without any arguments will display a usage message.
+Now you should be able to run `gkeep` commands. Running `gkeep` without any
+arguments will display a usage message.
