@@ -85,7 +85,7 @@ What's left is to write `action.sh`. You want to run the student's
 `hello_world.py` and compare the output to `expected_output.txt`. Here is a
 simple way to go about it:
 
-```
+```bash
 # The path to the student's submission directory is in $1
 SUBMISSION_DIR=$1
 
@@ -121,7 +121,7 @@ Student code containing infinite loops is troublesome. Let's add the use of
 `timeout` and `ulimit` to the example to catch infinite loops or excessive
 memory use:
 
-```
+```bash
 # Use a 10-second timeout
 TIMEOUT=10
 # Limit memory use to 400 MB
