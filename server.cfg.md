@@ -28,7 +28,6 @@ email_password: <password for the SMTP server>
 The `[gkeepd]` section is optional. Below are the allowed parameters and their defaults:
 
 ```
-test_thread_count: 4
 keeper_user: keeper
 keeper_group: keeper
 faculty_group: faculty
