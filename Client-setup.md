@@ -57,15 +57,21 @@ There must be a configuration file at `~/.config/git-keeper/client.cfg`.
 the server, your faculty username on the server, and optionally the SSH
 server's port number which defaults to 22.
 
+There is also an optional section `[local]` in which you can define a directory
+into which `gkeep` will fetch submissions.
+
 Here is an example `client.cfg`:
 
 ```
 [server]
 host = gitkeeper.myhostname.com
 username = myfacultyusername
-
 # optional
 ssh_port = 22
+
+# optional section
+[local]
+submissions_path = ~/submissions
 ```
 
 ## SSH Key

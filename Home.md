@@ -2,8 +2,12 @@ This wiki tracks evolving documentation during development.
 
 ## Usage
 
-* [[Server setup]]
-* [[Client setup]]
+* Installation and setup
+    * [[Server setup]]
+    * [[Client setup]]
+* Faculty workflow
+    * [[Creating classes]]
+    * [[Assignment workflow]]
 
 ## Development
 
