@@ -1,6 +1,6 @@
 Many client operations fetch the contents of the latest info file from the server. An info file contains information about a faculty member's classes and assignments. Here is the structure of an example info file:
 
-```
+```json
 {
    "class_name":{
       "assignments":{
