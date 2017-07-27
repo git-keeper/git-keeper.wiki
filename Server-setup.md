@@ -82,8 +82,8 @@ apt-get install python3 sudo git
 
 ### Configure `sudo`
 
-The `keeper` user needs to be able to run a number of commands as root. Create
-a `sudo` configuration for `keeper`:
+The `keeper` user needs to be able to run a number of commands as root and
+the tester user. To allow this, create a `sudo` configuration for `keeper`:
 
 ```
 visudo -f /etc/sudoers.d/keeper
