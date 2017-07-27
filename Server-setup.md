@@ -92,7 +92,7 @@ visudo -f /etc/sudoers.d/keeper
 Add the following line to the configuration:
 
 ```
-keeper ALL = (root) NOPASSWD: ALL
+keeper ALL = (ALL) NOPASSWD: ALL
 ```
 
 ### Install `git-keeper` Packages
@@ -156,6 +156,7 @@ defaults:
 ```
 keeper_user: keeper
 keeper_group: keeper
+tester_user: tester
 faculty_group: faculty
 student_group: student
 ```
@@ -181,6 +182,7 @@ smtp_port:
 #[gkeepd]
 #keeper_user: keeper
 #keeper_group: keeper
+#tester_user: tester
 #faculty_group: faculty
 #student_group: student
 ```
