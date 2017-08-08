@@ -146,6 +146,7 @@ The following parameters are optional:
 use_tls: <true or false, defaults to true>
 email_username: <username for the SMTP server>
 email_password: <password for the SMTP server>
+email_interval: <seconds to wait between sending emails>
 ```
 
 #### `[gkeepd]`
@@ -178,6 +179,7 @@ smtp_port:
 #use_tls: true
 #email_username: 
 #email_password: 
+#email_interval: 2
 
 #[gkeepd]
 #keeper_user: keeper
