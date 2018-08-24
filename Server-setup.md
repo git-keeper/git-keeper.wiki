@@ -155,9 +155,9 @@ The `[admin]` section is also required. The section defines an admin user. The a
 The following parameters are required:
 
 ```
-admin_email = <email address of the admin user>
-admin_first_name = <first name of the admin user>
-admin_last_name = <last name of the admin user>
+admin_email: <email address of the admin user>
+admin_first_name: <first name of the admin user>
+admin_last_name: <last name of the admin user>
 ```
 
 #### `[gkeepd]`
