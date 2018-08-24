@@ -23,7 +23,7 @@ installation and a working SSH server.
 * Configure `sudo` so that `keeper` can run any command without a password
 * Create `server.cfg`
 * Create a user systemd service to automatically start gkeepd
-
+* Add faculty members
 
 ### Requirements
 
