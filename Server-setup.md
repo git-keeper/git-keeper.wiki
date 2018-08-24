@@ -22,7 +22,6 @@ installation and a working SSH server.
 `git-keeper-server`
 * Configure `sudo` so that `keeper` can run any command without a password
 * Create `server.cfg`
-* Create `faculty.csv`
 * Create a user systemd service to automatically start gkeepd
 
 
@@ -122,7 +121,7 @@ sudo python3 setup.py install
 There must be a file named `server.cfg` in the `keeper` user's home
 directory. This is the configuration file for the server.
 
-`server.cfg` has three sections: `[server]`, `[email]`, and `[gkeepd]`.
+`server.cfg` has four sections: `[server]`, `[email]`, `[admin]`, and `[gkeepd]`.
 
 #### `[server]`
 
@@ -147,6 +146,18 @@ use_tls: <true or false, defaults to true>
 email_username: <username for the SMTP server>
 email_password: <password for the SMTP server>
 email_interval: <seconds to wait between sending emails>
+```
+
+#### `[admin]`
+
+The `[admin]` section is also required. The section defines an admin user. The admin user will automatically be added as a faculty user when the server first starts, and then the admin user will be able to add additional faculty members.
+
+The following parameters are required:
+
+```
+admin_email = <email address of the admin user>
+admin_first_name = <first name of the admin user>
+admin_last_name = <last name of the admin user>
 ```
 
 #### `[gkeepd]`
@@ -181,6 +192,11 @@ smtp_port:
 #email_password: 
 #email_interval: 2
 
+[admin]
+admin_email: 
+admin_first_name: 
+admin_last_name: 
+
 #[gkeepd]
 #keeper_user: keeper
 #keeper_group: keeper
@@ -188,26 +204,6 @@ smtp_port:
 #faculty_group: faculty
 #student_group: student
 ```
-
-### Create `faculty.csv`
-
-There also must be a file named `faculty.csv` in the `keeper` user's home
-directory. This file specifies all the faculty members that will be using
-the server.
-
-Each line of the file must be in the following format:
-
-```
-<last name>,<first name>,<email address>
-```
-
-Each time `gkeepd` is started it reads `faculty.csv`. If any faculty have been
-added that do not already exist on the server, `gkeepd` will create a new
-account on the server for each new faculty member, and send each faculty member
-an email with login details.
-
-Each faculty member's username on the server will be the username portion of
-their email address.
 
 ### Using a `systemd` service
 
@@ -263,3 +259,11 @@ systemctl --user restart gkeepd.service
 ```
 
 You can also look at `~keeper/gkeepd.log` to check on the status of the daemon.
+
+### Adding Faculty Memembers
+
+Once the server is running, the admin user can use the [client](Client-setup) to add additional faculty members like so:
+
+```
+gkeep add_faculty <last name> <first name> <email address>
+```
