@@ -252,11 +252,6 @@ Check that it is running:
 systemctl --user status gkeepd.service
 ```
 
-If you modify `faculty.csv` you should restart it:
-
-```
-systemctl --user restart gkeepd.service
-```
 
 You can also look at `~keeper/gkeepd.log` to check on the status of the daemon.
 
