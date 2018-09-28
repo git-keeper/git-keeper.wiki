@@ -94,26 +94,12 @@ Add the following line to the configuration:
 keeper ALL = (ALL) NOPASSWD: ALL
 ```
 
-### Install `git-keeper` Packages
+### Install the Server Package
 
-Clone git-keeper (as `keeper` or another user that has sudo permissions):
-
-```
-git clone https://github.com/git-keeper/git-keeper.git
-```
-
-Install `git-keeper-core`:
+The git-keeper server can be installed using `pip` like so:
 
 ```
-cd git-keeper/git-keeper-core
-sudo python3 setup.py install
-```
-
-Install `git-keeper-server`:
-
-```
-cd ../git-keeper-server
-sudo python3 setup.py install
+sudo python3 -m pip install git-keeper-server
 ```
 
 ### Create `server.cfg`
@@ -171,7 +157,13 @@ keeper_group: keeper
 tester_user: tester
 faculty_group: faculty
 student_group: student
+tests_timeout: 300
+tests_memory_limit: 1024
 ```
+
+The `tests_timeout` parameter specifies a global timeout for tests in case an assignment's tests fail to properly account for infinite loops. The default is 300 seconds. If this timeout occurs the student and faculty member will be notified that there was an error in the tests, so one should not depend on this timeout to cleanly catch infinite loops.
+
+Similar to `tests_timeout`, the `tests_memory_limit` sets a global memory limit for tests. The default limit is 1024 MB.
 
 #### Template
 
@@ -203,6 +195,8 @@ admin_last_name:
 #tester_user: tester
 #faculty_group: faculty
 #student_group: student
+#tests_timeout: 300
+#tests_memory_limit: 1024
 ```
 
 ### Using a `systemd` service
