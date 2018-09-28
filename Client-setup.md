@@ -2,7 +2,7 @@
 
 This guide details how to setup a faculty machine to use the git-keeper
 client. The client has been used successfully in OS X and Linux. It may work
-in Windows using Cygwin but that has not been tested.
+in Windows using Cygwin or the Windows Subsystem for Linux but that has not been tested.
 
 ## Requirements
 
@@ -29,25 +29,13 @@ through your distribution's package manager.
 
 ## Installing the Client
 
-Clone the `git-keeper` repository:
+To install the client system-wide, run the following command:
 
 ```
-git clone https://github.com/git-keeper/git-keeper.git
+sudo python3 -m pip install git-keeper-client
 ```
 
-Install `git-keeper-core`:
-
-```
-cd git-keeper/git-keeper-core
-python3 setup.py install
-```
-
-Install `git-keeper-client`:
-
-```
-cd ../git-keeper-client
-python3 setup.py install
-```
+Alternatively, you may want to install the client in a Python virtual environment if you do not like to clutter your system's Python packages.
 
 ## Configuration
 
