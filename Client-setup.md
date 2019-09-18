@@ -46,7 +46,7 @@ the server, your faculty username on the server, and optionally the SSH
 server's port number which defaults to 22.
 
 There is also an optional section `[local]` in which you can define a directory
-into which `gkeep` will fetch submissions.
+into which `gkeep` will fetch submissions.  If present, this *must* be an absolute path.
 
 Here is an example `client.cfg`:
 
@@ -84,9 +84,6 @@ username on the server is `<username>` and the hostname of your server is
 ```
 ssh-copy-id <username>@<hostname>
 ```
-
-Unfortunately `ssh-copy-id` does not come with OS X. You can install it using
-[Homebrew](http://brew.sh/).
 
 ## Usage
 
