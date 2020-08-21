@@ -207,7 +207,7 @@ boot.
 
 #### Creating the Service
 
-As `keeper`, create the file `~/.config/systemd/user/gkeepd.service` with the
+Create the file `/etc/systemd/system/gkeepd.service` with the
 following contents:
 
 ```
@@ -216,6 +216,8 @@ Description=git-keeper server
 
 [Service]
 Type=simple
+User=keeper
+Group=keeper
 ExecStart=/usr/local/bin/gkeepd
 
 [Install]
@@ -226,30 +228,31 @@ This assumes that `gkeepd` was installed at `/usr/local/bin/gkeepd`. Type
 `which gkeepd` to see where the executable is on your system and adjust the
 path if necessary.
 
+
 #### Enabling and Starting the Service
 
 Enable:
 
 ```
-systemctl --user enable gkeepd.service
+systemctl enable gkeepd
 ```
 
 Start:
 
 ```
-systemctl --user start gkeepd.service
+systemctl start gkeepd
 ```
 
 Check that it is running:
 
 ```
-systemctl --user status gkeepd.service
+systemctl status gkeepd
 ```
 
 
 You can also look at `~keeper/gkeepd.log` to check on the status of the daemon.
 
-### Adding Faculty Memembers
+### Adding Faculty Members
 
 Once the server is running, the admin user can use the [client](Client-setup) to add additional faculty members like so:
 
